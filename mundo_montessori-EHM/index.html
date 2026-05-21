@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!--
+  ╔══════════════════════════════════════════════════════════════════════════╗
+  ║  🌱 MUNDO MONTESSORI — Juego Educativo Infantil                        ║
+  ║  Descripción: Juego educativo con 4 actividades interactivas basadas    ║
+  ║  en la pedagogía Montessori para niños de 3-6 años.                    ║
+  ║                                                                          ║
+  ║  Cómo se juega:                                                          ║
+  ║  • COLORES: Arrastra cada bolita a la cesta del color correcto           ║
+  ║  • CONTAR: Cuenta los objetos y elige el número correcto                 ║
+  ║  • LETRAS: Identifica la letra inicial de la palabra mostrada            ║
+  ║  • FORMAS: Reconoce la forma geométrica mostrada en la cuadrícula        ║
+  ║                                                                          ║
+  ║  Decisiones de diseño Montessori:                                        ║
+  ║  • Libertad de elección: las 4 actividades están disponibles sin orden   ║
+  ║  • Aprendizaje sensorial: manipulación directa antes que símbolo          ║
+  ║  • Autogestión del error: el material revela el error sin juicio          ║
+  ║  • Refuerzo positivo: sonido + animación visual al acertar               ║
+  ║  • Material concreto → abstracto: objetos reales, colores físicos         ║
+  ║                                                                          ║
+  ║  Archivos del proyecto:                                                  ║
+  ║  • index.html         → estructura HTML                                  ║
+  ║  • style.css          → estilos, animaciones, responsive                 ║
+  ║  • game.js            → lógica, datos, Web Audio API                     ║
+  ║  • assets/img/shapes/ → 6 sprites SVG de formas geométricas              ║
+  ╚══════════════════════════════════════════════════════════════════════════╝
+-->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌱 Mundo Montessori</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════ HEADER ════════════════════════════ -->
+  <header>
+    <div class="header-title">🌱 Mundo Montessori</div>
+    <div class="header-score">
+      <div class="stars-bar" id="stars-bar">☆☆☆☆☆</div>
+      <div class="score-display" id="score-display">⭐ 0</div>
+      <button class="btn-reset" onclick="resetGame()">🔄 Reiniciar</button>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════ TABS NAV ══════════════════════════ -->
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="colors"  onclick="switchTab('colors')">🎨 Colores</button>
+    <button class="tab-btn"        data-tab="count"   onclick="switchTab('count')">🔢 Contar</button>
+    <button class="tab-btn"        data-tab="letters" onclick="switchTab('letters')">🔤 Letras</button>
+    <button class="tab-btn"        data-tab="shapes"  onclick="switchTab('shapes')">🔷 Formas</button>
+  </nav>
+
+  <!-- ═══════════════════════════ MAIN ══════════════════════════════ -->
+  <main>
+    <section class="game-panel active" id="panel-colors"></section>
+    <section class="game-panel"        id="panel-count"></section>
+    <section class="game-panel"        id="panel-letters"></section>
+    <section class="game-panel"        id="panel-shapes"></section>
+  </main>
+
+  <!-- ═══════════════════════════ FOOTER ════════════════════════════ -->
+  <footer>
+    Actividad activa: <strong id="footer-activity">🎨 Colores</strong>
+    &nbsp;·&nbsp; 🌱 Aprendizaje a tu ritmo
+  </footer>
+
+  <!-- ═══════════════════════════ FEEDBACK OVERLAY ══════════════════ -->
+  <div id="feedback-overlay">
+    <div class="feedback-box" id="feedback-box">
+      <span class="feedback-emoji" id="feedback-emoji"></span>
+      <div class="feedback-msg" id="feedback-msg"></div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
